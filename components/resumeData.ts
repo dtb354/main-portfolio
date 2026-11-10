@@ -13,11 +13,18 @@ export const resumeItems: ResumeItem[] = [
     company: "Leiden University Medical Center",
     location: "Leiden, Netherlands",
     period: "September 2026 - Present",
-    description: "Contributing to the development of mijndnamedicatiepas.nl, a groundbreaking " + 
-    "application that analyses the dna of a patient with the use of a dna card and prevents ~30% of serious side effects " + 
-    "by tailoring the medication according to the patient's genetics and dna",
+    description: "Building the web application behind mijndnamedicatiepas.nl, where patients" + 
+    " scan the QR code on their DNA medication pass and receive medication advice based on their " +
+    "pharmacogenetic profile, with the bioinformatics team at LUMC. " +
+    "In an LUMC led study of nearly 7,000 patients across 7 European countries (The Lancet, 2023), " +
+    "tailoring medication to DNA with this pass led to 30% fewer adverse side effects.",
     highlights: [
-      "Developed new skills in Python and Flask"
+      "Researched and chose the platform's architecture based on the design requirements, the team's Python background and long-term maintainability: server-rendered Flask instead of a Javascript framework.",
+      "Rebuilt the static website as a Flask application with reusable Jinja templates",
+      "Built the patient-facing 'Mijn Pas' platform: medication advice, gene overview and genetic varient pages, with a phenotype filter and issuer information per lab.",
+      "Integrated the existing pharmacogenetics pipeline into the application, porting it from a seperate service. The QR profile is decoded, translated to G-Standaard codes and checked against the G-Standaard (Z-Index) pharmacogenetics protocols, then shown as readable advice.",
+      "Built lightweight SPA-style navigation in plain Javascript: server-rendered HTML fragments loaded via fetch, with browser history support and a full fallback without Javascript.",
+      "Applied WCAG AA accessibility guidelines and made the pages responsive, since patients open them on their phone after scanning."
     ]
   },
   {
