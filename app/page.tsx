@@ -16,7 +16,7 @@ export default function Home() {
   }, [fitAll]);
 
   return (
-    <main style={{ position: "relative", height: "100dvh", overflow: "hidden", background: "#9adcf7 url('/frutiger-aero-background.webp') center / cover no-repeat" }}>
+    <main style={{ position: "relative", height: "100dvh", overflow: "hidden", background: "#9adcf7 url('/windows_xp_14.jpg') center / cover no-repeat" }}>
       {windows.filter((w) => !w.minimised).map((w) => {
         const app = apps.find((a) => a.id === w.id);
         if (!app) return null;
