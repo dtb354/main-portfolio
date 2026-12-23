@@ -10,33 +10,39 @@ export default function Window({ win, children }: { win: Win; children: ReactNod
     const update = useWindows((s) => s.update);
 
     return (
-    <Rnd
-      className={styles.window}
-      style={{ zIndex: win.z }}
-      position={{ x: win.x, y: win.y }}
-      size={{ width: win.width, height: win.height }}
-      minWidth={320}
-      minHeight={200}
-      bounds="parent"
-      dragHandleClassName={styles.titlebar}
-      cancel=".window-controls"
-      onMouseDown={() => focus(win.id)}
-      onDragStop={(_e, d) => update(win.id, { x: d.x, y: d.y })}
-      onResizeStop={(_e, _dir, el, _delta, pos) =>
-        update(win.id, { width: el.offsetWidth, height: el.offsetHeight, ...pos })
-      }
-    >
-      <div className={styles.frame}>
-        <header className={styles.titlebar}>
-          <span>{win.title}</span>
-          <div className="window-controls">
-            <button aria-label="Minimise" onClick={() => update(win.id, { minimised: true })}>–</button>
-            <button aria-label="Close" onClick={() => close(win.id)}>×</button>
-          </div>
-        </header>
-        <div className={styles.content}>{children}</div>
-      </div>
+        <Rnd
+          style={{ zIndex: win.z }}
+          position={{ x: win.x, y: win.y }}
+          size={{ width: win.width, height: win.height }}
+          minWidth={320}
+          minHeight={200}
+          bounds="parent"
+          dragHandleClassName={styles["aero-titlebar"]}
+          cancel="button"
+          onMouseDown={() => focus(win.id)}
+          onDragStop={(_e, d) => update(win.id, { x: d.x, y: d.y })}
+          onResizeStop={(_e, _dir, el, _delta, pos) =>
+            update(win.id, { width: el.offsetWidth, height: el.offsetHeight, ...pos })
+          }
+        >
+
+        <div className={styles["aero-window"]}>
+            <div className={styles["aero-titlebar"]}>
+                <svg className={styles["aero-titlebar-icon"]} width="16" height="16" viewBox="0 0 16 16" fill="none"
+                     aria-hidden="true">
+                    <rect x="1" y="1" width="14" height="14" rx="2" fill="#4a90d9"/>
+                    <rect x="4" y="4" width="8" height="1.5" rx="0.75" fill="#fff"/>
+                    <rect x="4" y="7" width="8" height="1.5" rx="0.75" fill="#fff"/>
+                    <rect x="4" y="10" width="5" height="1.5" rx="0.75" fill="#fff"/>
+                </svg>
+                <span className={styles["aero-titlebar-text"]}>{win.title}</span>
+                <div className={styles["aero-caption"]}>
+                    <button className={styles["close"]} type="button" aria-label="Close" onClick={() => close(win.id)} />
+                </div>
+            </div>
+            <div className={styles["aero-body"]}>{children}</div>
+        </div>
     </Rnd>
-  );
+    );
 
 }

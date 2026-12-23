@@ -1,31 +1,156 @@
-.window {
-  border: 1px solid #5e9db8;
-  border-radius: 12px;
-  background: #fff;
-  color: #0b3a52;
-  box-shadow: 0 12px 32px rgb(5 50 75 / 0.28);
-}
+/* ---------------------------------------------------------------
+   Aero Glass Window — self-contained, zero dependencies.
+   Just copy this CSS and the matching HTML; it works on any
+   background. Tweak the custom properties on .aero-window to taste.
+   --------------------------------------------------------------- */
 
-.frame {
+.aero-window {
+  --tint: 170 209 251;
+  --radius: 8px;
+  --glass-opacity: 0.6;
+  --glass: rgb(var(--tint) / var(--glass-opacity));
+  --frame: 8px;
+
+  position: relative;
+  isolation: isolate;
+  /* Fill the draggable/resizable Rnd box */
   display: flex;
   flex-direction: column;
+  width: 100%;
   height: 100%;
-  overflow: hidden;
-  border-radius: 11px;
+  border-radius: var(--radius);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, system-ui, sans-serif;
+  font-size: 12px;
+  color: #1b1b1b;
+  box-shadow:
+          0 0 0 1px rgba(0, 0, 0, 0.6),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+          0 4px 22px 2px rgba(0, 0, 0, 0.45);
 }
 
-.titlebar {
+/* Glass sheet: streaks, afterglow and highlight over the tint */
+.aero-window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius);
+  background:
+          linear-gradient(112deg,
+          transparent 18%, rgba(255, 255, 255, 0.14) 20%, transparent 24%,
+          transparent 44%, rgba(255, 255, 255, 0.1) 47%, rgba(255, 255, 255, 0.04) 52%, transparent 55%,
+          transparent 70%, rgba(255, 255, 255, 0.12) 72%, transparent 73.5%),
+          radial-gradient(90% 120px at 25% 0, rgba(255, 255, 255, 0.4), transparent),
+          linear-gradient(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08) 30px, rgba(255, 255, 255, 0.02)),
+          var(--glass);
+}
+
+/* Blur whatever sits behind the window: this is what makes it glass */
+.aero-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(6px) saturate(1.3);
+  backdrop-filter: blur(6px) saturate(1.3);
+}
+
+/* ---- Title bar ---- */
+.aero-window .aero-titlebar {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 14px;
-  background: linear-gradient(#f4fdff, #bfebfa 49%, #8fd8f0 50%, #c4f0fc);
-  cursor: grab;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 0 6px 0 var(--frame);
+  flex: none;
+  min-height: 30px;
+  cursor: default;
   user-select: none;
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 
-.content {
+.aero-window .aero-titlebar-icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 7px;
+  flex: none;
+}
+
+.aero-window .aero-titlebar-text {
   flex: 1;
+  min-width: 0;
+  margin-top: 7px;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #0b0b0b;
+  /* white halo keeps the caption legible over any glass color */
+  text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 7px #fff, 0 0 10px #fff;
+}
+
+/* ---- Caption button (glass capsule hanging from the top edge) ---- */
+.aero-window .aero-caption {
+  display: flex;
+  flex: none;
+  margin-top: 1px;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.66), 1px 0 0 rgba(255, 255, 255, 0.5), -1px 0 0 rgba(255, 255, 255, 0.5);
+}
+
+.aero-window .aero-caption .close {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  height: 19px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(#e6a99f, #d78a7c 48%, #c74a33 50%, #c9583e 80%, #d8866a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+/* White glyph with a dark outline, drawn in CSS */
+.aero-window .aero-caption .close::before {
+  content: "\2715";
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 1px 0 rgba(60, 10, 0, 0.7), -1px 0 rgba(60, 10, 0, 0.7), 0 1px rgba(60, 10, 0, 0.7), 0 -1px rgba(60, 10, 0, 0.7);
+}
+
+.aero-window .aero-caption .close:hover {
+  background:
+    radial-gradient(60% 50% at 50% 100%, rgba(245, 230, 119, 0.95), transparent),
+    linear-gradient(#fb9d8b, #f1745e 48%, #d22202 50%, #d7461a 75%, #e69a2f);
+}
+
+.aero-window .aero-caption .close:active {
+  background:
+    radial-gradient(60% 50% at 50% 100%, rgba(230, 160, 40, 0.9), transparent),
+    linear-gradient(#d99a8c, #c56a55 48%, #8b1500 50%, #a63a0a);
+}
+
+/* ---- Content area ---- */
+.aero-window .aero-body {
+  flex: 1;
+  min-height: 0;
+  margin: 0 var(--frame) var(--frame);
+  padding: 12px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
   overflow: auto;
-  padding: 20px;
+}
+
+.aero-window .aero-body > :first-child {
+  margin-top: 0;
 }

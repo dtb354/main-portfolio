@@ -1,0 +1,10 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* The desktop fills the screen; only window contents scroll. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
